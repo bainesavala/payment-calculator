@@ -1,0 +1,24 @@
+
+name: Automatic Release
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: payment-calculator-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'release:minor')
+    uses: ./.github/workflows/reusable-release.yml
+    with:
+      release_type: minor
