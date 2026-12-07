@@ -1,6 +1,6 @@
 import unittest
 from decimal import Decimal
-from src.calculator import calculate_payment
+from src.calculator import calculate_payment, calculate_processing_fee
 
 
 class PaymentTests(unittest.TestCase):
@@ -31,6 +31,30 @@ class PaymentTests(unittest.TestCase):
     def test_invalid_tax(self):
         with self.assertRaises(ValueError):
             calculate_payment(100, tax_percent=-1)
+
+
+class ProcessingFeeTests(unittest.TestCase):
+
+    def test_default_processing_fee(self):
+        self.assertEqual(
+            calculate_processing_fee(100),
+            Decimal("3.20")
+        )
+
+    def test_custom_processing_fee(self):
+        self.assertEqual(
+            calculate_processing_fee(200, 2, 0.50),
+            Decimal("4.50")
+        )
+
+    def test_negative_amount(self):
+        with self.assertRaises(ValueError):
+            calculate_processing_fee(-100)
+
+    def test_invalid_rate(self):
+        with self.assertRaises(ValueError):
+            calculate_processing_fee(100, 101)
+
 
 
 if __name__ == '__main__':
