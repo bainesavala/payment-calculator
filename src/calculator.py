@@ -31,3 +31,18 @@ def calculate_payment(amount, discount_percent=0, tax_percent=0, fee=0):
         'fee': fee,
         'total': subtotal + tax + fee,
     }
+
+
+
+def calculate_processing_fee(amount, rate=2.9, fixed_fee=0.30):
+    amount = money(amount)
+    rate = Decimal(str(rate))
+    fixed_fee = money(fixed_fee)
+
+    if amount < 0 or fixed_fee < 0:
+        raise ValueError("Amount and fee must be non-negative")
+
+    if not 0 <= rate <= 100:
+        raise ValueError("Invalid processing fee rate")
+
+    return money(amount * rate / 100 + fixed_fee)
