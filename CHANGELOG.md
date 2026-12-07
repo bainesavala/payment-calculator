@@ -1,3 +1,7 @@
+## [0.2.0] - 2026-12-07
+
+- Automated minor release.
+
 # Changelog
 
 ## 0.1.0
